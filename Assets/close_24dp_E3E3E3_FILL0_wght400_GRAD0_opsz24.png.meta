@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 88e40b8b8351230448e0e40e7fe212fb
+guid: 47418aaed0b4c884dbb3f9c7faef73fc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1164603610866502061
-    second: ear_sound_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_0
+      213: -8542653549661865833
+    second: close_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ear_sound_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_0
+      name: close_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da9c5d150d0892010800000000000000
-      internalID: 1164603610866502061
+      spriteID: 798bc258bd5627980800000000000000
+      internalID: -8542653549661865833
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ear_sound_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24_0: 1164603610866502061
+      close_0: -8542653549661865833
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
