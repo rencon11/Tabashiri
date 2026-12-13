@@ -292,6 +292,9 @@ MonoBehaviour:
   dropSpeed: 15
   ballLifetime: 8
   maxSpawnsPerFrame: 10
+  destroyBelowY: -30
+  shrinkDelayAfterHit: 0.15
+  shrinkDuration: 0.35
   spawnCenter: {x: -16.64, y: 9.9, z: -34.28}
   rangeX: 30
   rangeZ: 30
@@ -1525,7 +1528,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.009029376, y: 0.3901182, z: -0.003825867, w: 0.9207126}
   m_LocalPosition: {x: 118.6685, y: 11.888368, z: 101.75052}
-  m_LocalScale: {x: 577.3503, y: 230.94011, z: 1}
+  m_LocalScale: {x: 669.2067, y: 267.6827, z: 1.1591}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3447,7 +3450,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1772897613}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -3506,8 +3509,8 @@ Transform:
   m_GameObject: {fileID: 1772897613}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.8479, y: -23.1, z: -12.3}
-  m_LocalScale: {x: 56.264515, y: 10.531174, z: 78.88893}
+  m_LocalPosition: {x: -9.5, y: -9.2, z: -12.3}
+  m_LocalScale: {x: 70.64572, y: 10.531174, z: 78.88893}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
