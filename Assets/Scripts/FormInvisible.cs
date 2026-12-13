@@ -31,6 +31,7 @@ public class FormInvisible : MonoBehaviour
         if (closeButton != null)
         {
             closeButtonRectTransform = closeButton.GetComponent<RectTransform>();
+            SetupUniformScalePivot();
             initialButtonZAngle = closeButtonRectTransform.localEulerAngles.z;
             currentButtonZAngle = initialButtonZAngle;
             closeButton.onClick.AddListener(TogglePanel);
@@ -40,6 +41,60 @@ public class FormInvisible : MonoBehaviour
         {
             shownPosition = panelRectTransform.anchoredPosition;
         }
+    }
+
+    private void SetupUniformScalePivot()
+    {
+        if (closeButtonRectTransform == null || panelRectTransform == null)
+        {
+            return;
+        }
+
+        if (closeButtonRectTransform.parent != panelRectTransform)
+        {
+            return;
+        }
+
+        Vector3 parentScale = panelRectTransform.localScale;
+        if (Mathf.Approximately(parentScale.x, parentScale.y))
+        {
+            return;
+        }
+
+        float invX = Mathf.Approximately(parentScale.x, 0f) ? 1f : 1f / parentScale.x;
+        float invY = Mathf.Approximately(parentScale.y, 0f) ? 1f : 1f / parentScale.y;
+        float invZ = Mathf.Approximately(parentScale.z, 0f) ? 1f : 1f / parentScale.z;
+
+        GameObject pivotObject = new GameObject("CloseButtonPivot", typeof(RectTransform));
+        RectTransform pivotRect = pivotObject.GetComponent<RectTransform>();
+        pivotRect.SetParent(panelRectTransform, false);
+        pivotRect.SetSiblingIndex(closeButtonRectTransform.GetSiblingIndex());
+
+        pivotRect.anchorMin = closeButtonRectTransform.anchorMin;
+        pivotRect.anchorMax = closeButtonRectTransform.anchorMax;
+        pivotRect.pivot = closeButtonRectTransform.pivot;
+        pivotRect.anchoredPosition = closeButtonRectTransform.anchoredPosition;
+        pivotRect.sizeDelta = Vector2.zero;
+        pivotRect.localRotation = Quaternion.identity;
+        pivotRect.localScale = new Vector3(invX, invY, invZ);
+
+        Vector2 originalSizeDelta = closeButtonRectTransform.sizeDelta;
+        Vector2 originalPivot = closeButtonRectTransform.pivot;
+        Vector3 originalScale = closeButtonRectTransform.localScale;
+        Quaternion originalRotation = closeButtonRectTransform.localRotation;
+
+        closeButtonRectTransform.SetParent(pivotRect, false);
+        closeButtonRectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        closeButtonRectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        closeButtonRectTransform.pivot = originalPivot;
+        closeButtonRectTransform.anchoredPosition = Vector2.zero;
+        closeButtonRectTransform.sizeDelta = originalSizeDelta;
+        closeButtonRectTransform.localRotation = originalRotation;
+        closeButtonRectTransform.localScale = new Vector3(
+            originalScale.x * parentScale.x,
+            originalScale.y * parentScale.y,
+            originalScale.z * parentScale.z
+        );
     }
 
     void OnDestroy()
