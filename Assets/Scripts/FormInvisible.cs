@@ -12,7 +12,7 @@ public class FormInvisible : MonoBehaviour
     private Vector2 shownPosition;
     private float initialButtonZAngle;
     private float currentButtonZAngle;
-    private bool isHidden;
+    private bool isHidden = true;
     private Coroutine animationCoroutine;
 
     void Awake()

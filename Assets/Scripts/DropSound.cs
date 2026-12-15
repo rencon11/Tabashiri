@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class BallDrop : MonoBehaviour
 {
@@ -18,6 +19,9 @@ public class BallDrop : MonoBehaviour
     [SerializeField] private AudioClip impactSound8;
     [SerializeField] private AudioClip impactSound9;
     [SerializeField] private float audioPitchRandomize = 0f;
+
+    [Header("見た目設定")]
+    [SerializeField] private Material ballMaterial;
 
     [Header("生成設定")]
     [SerializeField] private float spawnInterval = 1.0f;
@@ -42,6 +46,8 @@ public class BallDrop : MonoBehaviour
     private float timer;
     private float nextRandomDelay = 0f;
     private bool isSpawningEnabled = true;
+    private Material runtimeFallbackMaterial;
+    private bool ownsFallbackMaterial;
 
     public float SpawnScale => spawnScale;
     public float DropAngle => dropAngle;
@@ -143,6 +149,16 @@ public class BallDrop : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (ownsFallbackMaterial && runtimeFallbackMaterial != null)
+        {
+            Destroy(runtimeFallbackMaterial);
+            runtimeFallbackMaterial = null;
+            ownsFallbackMaterial = false;
+        }
+    }
+
     private void SpawnBall()
     {
         // 球体生成
@@ -150,6 +166,12 @@ public class BallDrop : MonoBehaviour
             PrimitiveType.Sphere
         );
         ball.transform.localScale = new Vector3(spawnScale, spawnScale, spawnScale);
+
+        Material resolvedMaterial = ResolveBallMaterial();
+        if (resolvedMaterial != null && ball.TryGetComponent<Renderer>(out Renderer ballRenderer))
+        {
+            ballRenderer.sharedMaterial = resolvedMaterial;
+        }
 
         Vector3 fallDirection = GetFallDirection();
         Vector3 horizontalOffset = Vector3.zero;
@@ -192,6 +214,40 @@ public class BallDrop : MonoBehaviour
         collision.shrinkDelayAfterHit = shrinkDelayAfterHit;
         collision.shrinkDuration = shrinkDuration;
         collision.maxLifetime = ballLifetime;
+    }
+
+    private Material ResolveBallMaterial()
+    {
+        if (ballMaterial != null)
+        {
+            return ballMaterial;
+        }
+
+        if (runtimeFallbackMaterial != null)
+        {
+            return runtimeFallbackMaterial;
+        }
+
+        RenderPipelineAsset pipeline = GraphicsSettings.currentRenderPipeline;
+        if (pipeline != null && pipeline.defaultMaterial != null)
+        {
+            runtimeFallbackMaterial = pipeline.defaultMaterial;
+            ownsFallbackMaterial = false;
+            return runtimeFallbackMaterial;
+        }
+
+        Shader urpLitShader = Shader.Find("Universal Render Pipeline/Lit")
+            ?? Shader.Find("Universal Render Pipeline/Simple Lit")
+            ?? Shader.Find("Universal Render Pipeline/Unlit");
+
+        if (urpLitShader != null)
+        {
+            runtimeFallbackMaterial = new Material(urpLitShader);
+            ownsFallbackMaterial = true;
+            return runtimeFallbackMaterial;
+        }
+
+        return null;
     }
 
     private AudioClip[] GetActiveImpactSounds()
